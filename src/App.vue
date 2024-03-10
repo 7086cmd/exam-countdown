@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <div class="card" @mouseover="hover" @mouseleave="blur">
-      <h2>距离 2023 学年高一期末考试还剩</h2>
+      <h2>距离 2023 学年高一第二学期期中考试还剩</h2>
       <h1>{{ countdown }}</h1>
       <p
         style="text-align: left; padding-left: 2rem"
@@ -16,7 +16,8 @@
         <span
           >（{{ dayjs(exam.start).format('YYYY-MM-DD HH:mm') }}，{{
             dayjs(exam.end).diff(exam.start, 'minute')
-          }} 分钟）</span
+          }}
+          分钟）</span
         >
       </p>
       <p
@@ -38,7 +39,7 @@ import dayjs from 'dayjs'
 export default {
   setup() {
     // 目标日期
-    const targetDate = dayjs('2024-01-09')
+    const targetDate = dayjs('2024-04-22')
     // 当前日期
     const currentDate = ref(dayjs())
     // 倒计时
@@ -54,7 +55,7 @@ export default {
       // 否则，转换为天，小时，分钟
       const days = Math.floor(diff / (1000 * 60 * 60 * 24))
       const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+      // const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
       // 返回格式化的字符串
       return `${days} 日 ${hours} 小时`
     })
@@ -63,16 +64,51 @@ export default {
       currentDate.value = dayjs()
     }, 600)
     const exams = [
-      { subject: '语文', start: '2024-01-09 08:30:00', end: '2024-01-09 11:00:00', display: true },
-      { subject: '生物', start: '2024-01-09 13:30:00', end: '2024-01-09 15:00:00', display: false },
-      { subject: '地理', start: '2024-01-09 16:00:00', end: '2024-01-09 17:00:00', display: false },
-      { subject: '数学', start: '2024-01-10 08:00:00', end: '2024-01-10 10:00:00', display: true },
-      { subject: '技术', start: '2024-01-10 10:30:00', end: '2024-01-10 12:00:00', display: true },
-      { subject: '物理', start: '2024-01-10 13:30:00', end: '2024-01-10 15:00:00', display: true },
-      { subject: '政治', start: '2024-01-10 16:00:00', end: '2024-01-10 17:00:00', display: false },
-      { subject: '化学', start: '2024-01-11 08:30:00', end: '2024-01-11 10:00:00', display: true },
-      { subject: '历史', start: '2024-01-11 11:00:00', end: '2024-01-11 12:00:00', display: false },
-      { subject: '英语', start: '2024-01-11 14:00:00', end: '2024-01-11 16:00:00', display: true }
+      { subject: '语文', start: '2024-04-22 08:30:00', end: '2024-04-22 11:00:00', display: true },
+      {
+        subject: '生物 (学考)',
+        start: '2024-04-22 13:30:00',
+        end: '2024-04-22 15:00:00',
+        display: false
+      },
+      {
+        subject: '地理 (学考)',
+        start: '2024-04-22 16:00:00',
+        end: '2024-04-22 17:00:00',
+        display: false
+      },
+      { subject: '数学', start: '2024-04-23 08:00:00', end: '2024-04-23 10:00:00', display: true },
+      {
+        subject: '技术 (选考)',
+        start: '2024-04-23 10:30:00',
+        end: '2024-04-23 12:00:00',
+        display: true
+      },
+      {
+        subject: '物理 (选考)',
+        start: '2024-04-23 13:30:00',
+        end: '2024-04-23 15:00:00',
+        display: true
+      },
+      {
+        subject: '政治 (学考)',
+        start: '2024-04-23 16:00:00',
+        end: '2024-04-23 17:00:00',
+        display: false
+      },
+      {
+        subject: '化学 (选考)',
+        start: '2024-04-24 08:30:00',
+        end: '2024-04-24 10:00:00',
+        display: true
+      },
+      {
+        subject: '历史 (学考)',
+        start: '2024-04-24 11:00:00',
+        end: '2024-04-24 12:00:00',
+        display: false
+      },
+      { subject: '英语', start: '2024-04-24 14:00:00', end: '2024-04-24 16:00:00', display: true }
     ]
 
     function hover() {
